@@ -1,0 +1,507 @@
+[
+  {
+    "name": "Pneumonia",
+    "description": "Lung infection causing inflammation of air sacs, often with fever, cough, and consolidation on chest X-ray",
+    "keywords": ["fever", "cough", "productive", "consolidation", "infiltrate", "respiratory", "dyspnea", "chest pain", "WBC elevated", "crackles"]
+  },
+  {
+    "name": "Myocardial Infarction",
+    "description": "Heart attack due to blocked coronary artery, causing chest pain, elevated cardiac enzymes, and ECG changes",
+    "keywords": ["chest pain", "MI", "cardiac", "troponin", "ECG changes", "ST elevation", "angina", "dyspnea", "diaphoresis", "nausea"]
+  },
+  {
+    "name": "Stroke (CVA)",
+    "description": "Brain injury from interrupted blood supply, presenting with sudden neurological deficits like weakness or speech problems",
+    "keywords": ["weakness", "hemiparesis", "aphasia", "neurological deficit", "sudden onset", "facial droop", "speech difficulty", "confusion", "headache", "CT"]
+  },
+  {
+    "name": "Appendicitis",
+    "description": "Inflammation of the appendix causing right lower quadrant pain, nausea, fever, and elevated WBC",
+    "keywords": ["abdominal pain", "RLQ", "McBurney", "nausea", "vomiting", "fever", "WBC elevated", "peritonitis", "rebound tenderness"]
+  },
+  {
+    "name": "Diabetic Ketoacidosis",
+    "description": "Life-threatening complication of diabetes with hyperglycemia, ketones, acidosis, and dehydration",
+    "keywords": ["glucose elevated", "ketones", "acidosis", "diabetic", "polyuria", "polydipsia", "nausea", "vomiting", "Kussmaul", "fruity breath"]
+  },
+  {
+    "name": "Tuberculosis",
+    "description": "Chronic bacterial lung infection causing persistent cough, night sweats, weight loss, and upper lobe infiltrates",
+    "keywords": ["cough", "night sweats", "weight loss", "hemoptysis", "fever", "upper lobe", "cavitation", "chronic", "TB", "positive PPD"]
+  },
+  {
+    "name": "Congestive Heart Failure",
+    "description": "Heart unable to pump effectively, causing dyspnea, edema, and pulmonary congestion",
+    "keywords": ["dyspnea", "edema", "orthopnea", "PND", "pulmonary edema", "JVD", "fatigue", "BNP elevated", "cardiomegaly", "rales"]
+  },
+  {
+    "name": "Chronic Obstructive Pulmonary Disease",
+    "description": "Progressive lung disease with airflow limitation, chronic cough, and dyspnea, often from smoking",
+    "keywords": ["COPD", "dyspnea", "chronic cough", "smoking", "barrel chest", "wheezing", "emphysema", "chronic bronchitis", "hypoxia"]
+  },
+  {
+    "name": "Asthma",
+    "description": "Reversible airway obstruction causing episodic wheezing, cough, and shortness of breath",
+    "keywords": ["wheezing", "dyspnea", "cough", "reversible", "bronchospasm", "allergic", "episodic", "peak flow", "respiratory distress"]
+  },
+  {
+    "name": "Urinary Tract Infection",
+    "description": "Bacterial infection of bladder or kidneys causing dysuria, frequency, and positive urinalysis",
+    "keywords": ["dysuria", "frequency", "urgency", "UTI", "bacteria", "pyuria", "hematuria", "suprapubic pain", "urinalysis positive"]
+  },
+  {
+    "name": "Sepsis",
+    "description": "Life-threatening systemic infection with fever, hypotension, organ dysfunction, and elevated lactate",
+    "keywords": ["fever", "hypotension", "tachycardia", "infection", "organ dysfunction", "lactate elevated", "SIRS", "shock", "WBC abnormal"]
+  },
+  {
+    "name": "Acute Pancreatitis",
+    "description": "Inflammation of pancreas causing severe epigastric pain radiating to back, elevated amylase and lipase",
+    "keywords": ["abdominal pain", "epigastric", "radiates to back", "nausea", "vomiting", "amylase elevated", "lipase elevated", "alcohol", "gallstones"]
+  },
+  {
+    "name": "Pulmonary Embolism",
+    "description": "Blood clot in lung arteries causing sudden dyspnea, chest pain, and hypoxia",
+    "keywords": ["dyspnea", "chest pain", "pleuritic", "tachycardia", "hypoxia", "D-dimer elevated", "PE", "DVT", "CT angiography"]
+  },
+  {
+    "name": "Acute Kidney Injury",
+    "description": "Sudden decline in kidney function with elevated creatinine, decreased urine output, and electrolyte abnormalities",
+    "keywords": ["creatinine elevated", "oliguria", "azotemia", "BUN elevated", "electrolyte imbalance", "kidney", "renal failure", "uremia"]
+  },
+  {
+    "name": "Gastroesophageal Reflux Disease",
+    "description": "Chronic acid reflux causing heartburn, regurgitation, and possible esophagitis",
+    "keywords": ["heartburn", "acid reflux", "regurgitation", "GERD", "dyspepsia", "chest discomfort", "esophagitis", "worse lying down"]
+  },
+  {
+    "name": "Hypertension",
+    "description": "Elevated blood pressure often asymptomatic but increasing risk of stroke, heart disease, and kidney damage",
+    "keywords": ["blood pressure elevated", "hypertensive", "headache", "dizziness", "cardiovascular risk", "end-organ damage"]
+  },
+  {
+    "name": "Hyperthyroidism",
+    "description": "Overactive thyroid causing weight loss, palpitations, tremor, and heat intolerance",
+    "keywords": ["weight loss", "palpitations", "tremor", "anxiety", "heat intolerance", "thyroid", "TSH low", "T4 elevated", "tachycardia"]
+  },
+  {
+    "name": "Hypothyroidism",
+    "description": "Underactive thyroid causing fatigue, weight gain, cold intolerance, and elevated TSH",
+    "keywords": ["fatigue", "weight gain", "cold intolerance", "constipation", "thyroid", "TSH elevated", "T4 low", "bradycardia"]
+  },
+  {
+    "name": "Anemia",
+    "description": "Low red blood cell count or hemoglobin causing fatigue, pallor, and shortness of breath",
+    "keywords": ["hemoglobin low", "fatigue", "pallor", "dyspnea", "weakness", "anemic", "iron deficiency", "tachycardia"]
+  },
+  {
+    "name": "Cellulitis",
+    "description": "Bacterial skin infection causing erythema, warmth, swelling, and pain in affected area",
+    "keywords": ["erythema", "warmth", "swelling", "pain", "skin infection", "fever", "cellulitis", "red streaks", "tender"]
+  },
+  {
+    "name": "Migraine",
+    "description": "Severe headache often unilateral with nausea, photophobia, and visual aura",
+    "keywords": ["headache", "nausea", "photophobia", "phonophobia", "aura", "unilateral", "throbbing", "migraine"]
+  },
+  {
+    "name": "Depression",
+    "description": "Mood disorder with persistent sadness, loss of interest, sleep disturbance, and decreased energy",
+    "keywords": ["sadness", "depression", "anhedonia", "sleep disturbance", "fatigue", "hopelessness", "appetite change", "concentration difficulty"]
+  },
+  {
+    "name": "Anxiety Disorder",
+    "description": "Excessive worry and fear with physical symptoms like palpitations, tremor, and shortness of breath",
+    "keywords": ["anxiety", "worry", "palpitations", "tremor", "dyspnea", "restlessness", "panic", "fear", "chest tightness"]
+  },
+  {
+    "name": "Osteoarthritis",
+    "description": "Degenerative joint disease causing pain, stiffness, and decreased range of motion, worse with activity",
+    "keywords": ["joint pain", "stiffness", "morning stiffness", "worse with activity", "arthritis", "degenerative", "crepitus", "limited ROM"]
+  },
+  {
+    "name": "Rheumatoid Arthritis",
+    "description": "Autoimmune arthritis causing symmetric joint pain, morning stiffness over 1 hour, and elevated inflammatory markers",
+    "keywords": ["joint pain", "symmetric", "morning stiffness", "swelling", "RA", "autoimmune", "RF positive", "anti-CCP", "inflammatory"]
+  },
+  {
+    "name": "Gout",
+    "description": "Inflammatory arthritis from uric acid crystals, causing sudden severe joint pain, often in big toe",
+    "keywords": ["joint pain", "sudden onset", "big toe", "MTP", "uric acid elevated", "gout", "erythema", "swelling", "podagra"]
+  },
+  {
+    "name": "Gastroenteritis",
+    "description": "Inflammation of GI tract causing diarrhea, vomiting, abdominal cramping, often from infection",
+    "keywords": ["diarrhea", "vomiting", "nausea", "abdominal cramping", "gastroenteritis", "dehydration", "viral", "bacterial"]
+  },
+  {
+    "name": "Peptic Ulcer Disease",
+    "description": "Erosion in stomach or duodenal lining causing epigastric pain, often related to H. pylori or NSAIDs",
+    "keywords": ["epigastric pain", "ulcer", "H. pylori", "NSAID", "bleeding", "melena", "dyspepsia", "worse with food"]
+  },
+  {
+    "name": "Cholecystitis",
+    "description": "Gallbladder inflammation causing RUQ pain, fever, nausea, positive Murphy's sign",
+    "keywords": ["RUQ pain", "abdominal pain", "nausea", "vomiting", "fever", "Murphy sign", "gallbladder", "cholecystitis", "gallstones"]
+  },
+  {
+    "name": "Diverticulitis",
+    "description": "Inflammation of colonic diverticula causing LLQ pain, fever, and elevated WBC",
+    "keywords": ["LLQ pain", "abdominal pain", "fever", "diverticulitis", "WBC elevated", "constipation", "left lower quadrant"]
+  },
+  {
+    "name": "Cirrhosis",
+    "description": "End-stage liver disease with scarring, portal hypertension, ascites, and liver dysfunction",
+    "keywords": ["liver disease", "ascites", "jaundice", "cirrhosis", "varices", "hepatic", "elevated bilirubin", "coagulopathy", "encephalopathy"]
+  },
+  {
+    "name": "Hepatitis",
+    "description": "Liver inflammation from viral, toxic, or autoimmune causes, with jaundice and elevated transaminases",
+    "keywords": ["jaundice", "hepatitis", "AST elevated", "ALT elevated", "liver", "abdominal pain", "nausea", "fatigue", "viral"]
+  },
+  {
+    "name": "Meningitis",
+    "description": "Inflammation of brain and spinal cord membranes causing fever, headache, neck stiffness, altered mental status",
+    "keywords": ["fever", "headache", "neck stiffness", "photophobia", "meningitis", "Kernig", "Brudzinski", "altered mental status", "CSF"]
+  },
+  {
+    "name": "Encephalitis",
+    "description": "Brain inflammation causing fever, headache, altered consciousness, seizures, and focal neurological deficits",
+    "keywords": ["fever", "headache", "altered consciousness", "seizures", "encephalitis", "confusion", "focal deficit", "viral"]
+  },
+  {
+    "name": "Multiple Sclerosis",
+    "description": "Autoimmune demyelinating disease causing episodic neurological symptoms, vision changes, weakness, numbness",
+    "keywords": ["neurological deficit", "vision changes", "weakness", "numbness", "MS", "demyelinating", "optic neuritis", "relapsing", "MRI lesions"]
+  },
+  {
+    "name": "Parkinson's Disease",
+    "description": "Neurodegenerative disorder causing tremor, rigidity, bradykinesia, and postural instability",
+    "keywords": ["tremor", "resting tremor", "rigidity", "bradykinesia", "Parkinson", "gait disturbance", "masked facies", "postural instability"]
+  },
+  {
+    "name": "Alzheimer's Disease",
+    "description": "Progressive dementia with memory loss, cognitive decline, and behavioral changes",
+    "keywords": ["memory loss", "dementia", "confusion", "cognitive decline", "Alzheimer", "behavioral changes", "disorientation"]
+  },
+  {
+    "name": "Epilepsy",
+    "description": "Seizure disorder with recurrent unprovoked seizures, various types and manifestations",
+    "keywords": ["seizure", "epilepsy", "convulsions", "loss of consciousness", "postictal", "aura", "tonic-clonic"]
+  },
+  {
+    "name": "Atrial Fibrillation",
+    "description": "Irregular heart rhythm causing palpitations, increased stroke risk, and possible heart failure",
+    "keywords": ["palpitations", "irregular rhythm", "atrial fibrillation", "AFib", "tachycardia", "dyspnea", "ECG irregular"]
+  },
+  {
+    "name": "Deep Vein Thrombosis",
+    "description": "Blood clot in deep vein, usually leg, causing swelling, pain, warmth, and PE risk",
+    "keywords": ["leg swelling", "calf pain", "DVT", "edema", "warmth", "Homan sign", "D-dimer elevated", "venous thrombosis"]
+  },
+  {
+    "name": "Peripheral Artery Disease",
+    "description": "Narrowing of arteries to limbs causing claudication, rest pain, and possible tissue loss",
+    "keywords": ["claudication", "leg pain", "PAD", "decreased pulses", "rest pain", "arterial", "ischemia", "worse with walking"]
+  },
+  {
+    "name": "Aortic Dissection",
+    "description": "Tear in aortic wall causing sudden severe chest/back pain, often described as tearing or ripping",
+    "keywords": ["chest pain", "back pain", "sudden onset", "tearing", "ripping", "aortic", "hypotension", "pulse deficit"]
+  },
+  {
+    "name": "Abdominal Aortic Aneurysm",
+    "description": "Abnormal aortic dilation in abdomen, often asymptomatic until rupture with severe pain and shock",
+    "keywords": ["abdominal pain", "pulsatile mass", "AAA", "back pain", "rupture", "hypotension", "shock"]
+  },
+  {
+    "name": "Breast Cancer",
+    "description": "Malignant breast tumor presenting as lump, nipple changes, or skin changes",
+    "keywords": ["breast lump", "nipple discharge", "breast cancer", "skin changes", "mammogram abnormal", "mass", "axillary lymph nodes"]
+  },
+  {
+    "name": "Lung Cancer",
+    "description": "Malignant lung tumor causing cough, hemoptysis, weight loss, and chest imaging abnormality",
+    "keywords": ["cough", "hemoptysis", "weight loss", "lung mass", "smoking", "dyspnea", "chest pain", "CT mass"]
+  },
+  {
+    "name": "Colorectal Cancer",
+    "description": "Malignant colon or rectal tumor causing bleeding, bowel habit changes, abdominal pain, weight loss",
+    "keywords": ["rectal bleeding", "hematochezia", "bowel habit change", "abdominal pain", "weight loss", "colon cancer", "anemia"]
+  },
+  {
+    "name": "Prostate Cancer",
+    "description": "Malignant prostate tumor often asymptomatic, may cause urinary symptoms, elevated PSA",
+    "keywords": ["prostate", "PSA elevated", "urinary symptoms", "dysuria", "hematuria", "prostate cancer", "digital rectal exam"]
+  },
+  {
+    "name": "Ovarian Cancer",
+    "description": "Malignant ovarian tumor causing abdominal bloating, pelvic pain, early satiety, urinary symptoms",
+    "keywords": ["abdominal bloating", "pelvic pain", "early satiety", "ovarian", "ascites", "mass", "CA-125 elevated"]
+  },
+  {
+    "name": "Leukemia",
+    "description": "Blood cancer causing fatigue, easy bleeding/bruising, infections, abnormal blood counts",
+    "keywords": ["fatigue", "bleeding", "bruising", "infections", "leukemia", "WBC abnormal", "anemia", "thrombocytopenia", "bone pain"]
+  },
+  {
+    "name": "Lymphoma",
+    "description": "Lymph node cancer causing painless lymphadenopathy, fever, night sweats, weight loss",
+    "keywords": ["lymphadenopathy", "fever", "night sweats", "weight loss", "lymphoma", "B symptoms", "splenomegaly"]
+  },
+  {
+    "name": "Skin Cancer (Melanoma)",
+    "description": "Malignant skin lesion with irregular borders, color variation, asymmetry, diameter >6mm",
+    "keywords": ["skin lesion", "melanoma", "irregular borders", "color variation", "asymmetry", "mole change", "ABCDE"]
+  },
+  {
+    "name": "Type 1 Diabetes",
+    "description": "Autoimmune destruction of pancreatic beta cells causing hyperglycemia, ketoacidosis risk, insulin dependence",
+    "keywords": ["glucose elevated", "polyuria", "polydipsia", "weight loss", "diabetes", "insulin", "DKA", "autoimmune"]
+  },
+  {
+    "name": "Type 2 Diabetes",
+    "description": "Insulin resistance and relative insulin deficiency causing hyperglycemia and metabolic complications",
+    "keywords": ["glucose elevated", "polyuria", "polydipsia", "obesity", "diabetes", "insulin resistance", "HbA1c elevated"]
+  },
+  {
+    "name": "Chronic Kidney Disease",
+    "description": "Progressive kidney function decline with elevated creatinine, anemia, electrolyte abnormalities",
+    "keywords": ["creatinine elevated", "kidney disease", "CKD", "anemia", "electrolyte imbalance", "uremia", "GFR decreased"]
+  },
+  {
+    "name": "Nephrotic Syndrome",
+    "description": "Kidney disorder with heavy proteinuria, hypoalbuminemia, edema, and hyperlipidemia",
+    "keywords": ["proteinuria", "edema", "albumin low", "hyperlipidemia", "nephrotic", "kidney", "frothy urine"]
+  },
+  {
+    "name": "Glomerulonephritis",
+    "description": "Kidney inflammation with hematuria, proteinuria, hypertension, and decreased kidney function",
+    "keywords": ["hematuria", "proteinuria", "hypertension", "kidney", "glomerulonephritis", "edema", "creatinine elevated"]
+  },
+  {
+    "name": "Hyperlipidemia",
+    "description": "Elevated blood cholesterol and/or triglycerides increasing cardiovascular disease risk",
+    "keywords": ["cholesterol elevated", "LDL elevated", "triglycerides elevated", "hyperlipidemia", "cardiovascular risk"]
+  },
+  {
+    "name": "Obesity",
+    "description": "Excess body fat (BMI ≥30) increasing risk of diabetes, cardiovascular disease, and other conditions",
+    "keywords": ["obesity", "BMI elevated", "weight gain", "overweight", "metabolic syndrome"]
+  },
+  {
+    "name": "Malnutrition",
+    "description": "Inadequate nutrition causing weight loss, muscle wasting, micronutrient deficiencies",
+    "keywords": ["weight loss", "malnutrition", "muscle wasting", "cachexia", "albumin low", "vitamin deficiency"]
+  },
+  {
+    "name": "Dehydration",
+    "description": "Fluid deficit causing dry mucous membranes, decreased skin turgor, elevated BUN/Cr ratio, hypotension",
+    "keywords": ["dehydration", "dry mouth", "decreased skin turgor", "oliguria", "BUN elevated", "hypotension", "tachycardia"]
+  },
+  {
+    "name": "Electrolyte Imbalance",
+    "description": "Abnormal sodium, potassium, or other electrolytes causing various symptoms depending on specific imbalance",
+    "keywords": ["electrolyte imbalance", "sodium abnormal", "potassium abnormal", "weakness", "arrhythmia", "confusion"]
+  },
+  {
+    "name": "Adrenal Insufficiency",
+    "description": "Inadequate cortisol production causing fatigue, hypotension, hyperpigmentation, electrolyte abnormalities",
+    "keywords": ["fatigue", "hypotension", "Addison", "hyperpigmentation", "sodium low", "potassium elevated", "adrenal"]
+  },
+  {
+    "name": "Cushing's Syndrome",
+    "description": "Excess cortisol causing weight gain, moon facies, striae, hypertension, hyperglycemia",
+    "keywords": ["weight gain", "moon facies", "striae", "Cushing", "hypertension", "glucose elevated", "central obesity"]
+  },
+  {
+    "name": "Pheochromocytoma",
+    "description": "Adrenal tumor secreting catecholamines causing episodic hypertension, headaches, palpitations, diaphoresis",
+    "keywords": ["hypertension", "headache", "palpitations", "diaphoresis", "pheochromocytoma", "episodic", "catecholamines"]
+  },
+  {
+    "name": "Sarcoidosis",
+    "description": "Systemic granulomatous disease affecting lungs, lymph nodes, skin, and other organs",
+    "keywords": ["bilateral hilar lymphadenopathy", "cough", "dyspnea", "sarcoidosis", "granulomas", "erythema nodosum"]
+  },
+  {
+    "name": "Systemic Lupus Erythematosus",
+    "description": "Autoimmune disease affecting multiple organs with malar rash, arthritis, kidney disease, and various manifestations",
+    "keywords": ["malar rash", "arthritis", "SLE", "lupus", "ANA positive", "photosensitivity", "kidney disease", "autoimmune"]
+  },
+  {
+    "name": "Fibromyalgia",
+    "description": "Chronic widespread pain with tender points, fatigue, and sleep disturbance",
+    "keywords": ["widespread pain", "tender points", "fatigue", "fibromyalgia", "sleep disturbance", "chronic pain"]
+  },
+  {
+    "name": "Chronic Fatigue Syndrome",
+    "description": "Profound fatigue not improved by rest, with post-exertional malaise and cognitive difficulties",
+    "keywords": ["fatigue", "chronic fatigue", "post-exertional malaise", "cognitive difficulty", "sleep disturbance"]
+  },
+  {
+    "name": "Sleep Apnea",
+    "description": "Breathing interruptions during sleep causing snoring, daytime sleepiness, and increased cardiovascular risk",
+    "keywords": ["snoring", "daytime sleepiness", "sleep apnea", "witnessed apneas", "fatigue", "obesity"]
+  },
+  {
+    "name": "Insomnia",
+    "description": "Difficulty falling or staying asleep causing daytime impairment and fatigue",
+    "keywords": ["insomnia", "difficulty sleeping", "sleep disturbance", "fatigue", "daytime impairment"]
+  },
+  {
+    "name": "Osteoporosis",
+    "description": "Decreased bone density increasing fracture risk, often asymptomatic until fracture occurs",
+    "keywords": ["osteoporosis", "fracture", "bone density low", "vertebral compression", "hip fracture", "postmenopausal"]
+  },
+  {
+    "name": "Vitamin D Deficiency",
+    "description": "Low vitamin D causing bone pain, muscle weakness, increased fracture risk",
+    "keywords": ["vitamin D low", "bone pain", "muscle weakness", "fatigue", "deficiency"]
+  },
+  {
+    "name": "Iron Deficiency Anemia",
+    "description": "Anemia from inadequate iron with fatigue, pallor, microcytic RBCs, low ferritin",
+    "keywords": ["anemia", "fatigue", "pallor", "iron low", "ferritin low", "microcytic", "hemoglobin low"]
+  },
+  {
+    "name": "B12 Deficiency",
+    "description": "Low B12 causing macrocytic anemia, neurological symptoms, glossitis",
+    "keywords": ["anemia", "macrocytic", "B12 low", "neuropathy", "paresthesias", "glossitis", "fatigue"]
+  },
+  {
+    "name": "Folate Deficiency",
+    "description": "Low folate causing macrocytic anemia without neurological symptoms",
+    "keywords": ["anemia", "macrocytic", "folate low", "fatigue", "pallor"]
+  },
+  {
+    "name": "Hypoglycemia",
+    "description": "Low blood sugar causing shakiness, sweating, confusion, and possible loss of consciousness",
+    "keywords": ["glucose low", "shakiness", "sweating", "confusion", "hypoglycemia", "dizziness", "palpitations"]
+  },
+  {
+    "name": "Hypercalcemia",
+    "description": "Elevated calcium causing stones, bones, groans, and psychiatric overtones",
+    "keywords": ["calcium elevated", "kidney stones", "bone pain", "abdominal pain", "confusion", "hypercalcemia"]
+  },
+  {
+    "name": "Hypocalcemia",
+    "description": "Low calcium causing tetany, Chvostek sign, Trousseau sign, and possible arrhythmias",
+    "keywords": ["calcium low", "tetany", "Chvostek", "Trousseau", "paresthesias", "muscle cramps"]
+  },
+  {
+    "name": "Hyperkalemia",
+    "description": "Elevated potassium causing muscle weakness, arrhythmias, and ECG changes",
+    "keywords": ["potassium elevated", "weakness", "arrhythmia", "ECG changes", "peaked T waves", "hyperkalemia"]
+  },
+  {
+    "name": "Hypokalemia",
+    "description": "Low potassium causing weakness, arrhythmias, and ECG changes with U waves",
+    "keywords": ["potassium low", "weakness", "arrhythmia", "ECG changes", "U waves", "hypokalemia"]
+  },
+  {
+    "name": "Hyponatremia",
+    "description": "Low sodium causing confusion, seizures, and altered mental status",
+    "keywords": ["sodium low", "confusion", "seizures", "altered mental status", "hyponatremia", "headache"]
+  },
+  {
+    "name": "Hypernatremia",
+    "description": "Elevated sodium causing confusion, thirst, and altered mental status",
+    "keywords": ["sodium elevated", "confusion", "thirst", "altered mental status", "hypernatremia", "dehydration"]
+  },
+  {
+    "name": "Pneumothorax",
+    "description": "Collapsed lung causing sudden chest pain, dyspnea, and decreased breath sounds",
+    "keywords": ["chest pain", "dyspnea", "sudden onset", "decreased breath sounds", "pneumothorax", "tracheal deviation"]
+  },
+  {
+    "name": "Pleural Effusion",
+    "description": "Fluid accumulation in pleural space causing dyspnea, decreased breath sounds, dullness to percussion",
+    "keywords": ["dyspnea", "decreased breath sounds", "dull percussion", "pleural effusion", "chest pain", "cough"]
+  },
+  {
+    "name": "Bronchitis",
+    "description": "Airway inflammation causing cough with sputum production, often following viral infection",
+    "keywords": ["cough", "sputum", "bronchitis", "wheezing", "chest discomfort", "viral", "productive cough"]
+  },
+  {
+    "name": "Sinusitis",
+    "description": "Sinus inflammation causing facial pain, nasal congestion, post-nasal drip, headache",
+    "keywords": ["facial pain", "nasal congestion", "sinusitis", "post-nasal drip", "headache", "pressure", "maxillary"]
+  },
+  {
+    "name": "Otitis Media",
+    "description": "Middle ear infection causing ear pain, fever, and possible hearing loss",
+    "keywords": ["ear pain", "otalgia", "fever", "otitis media", "hearing loss", "tympanic membrane bulging"]
+  },
+  {
+    "name": "Pharyngitis",
+    "description": "Throat inflammation causing sore throat, fever, and painful swallowing",
+    "keywords": ["sore throat", "fever", "pharyngitis", "dysphagia", "odynophagia", "tonsillar exudate", "strep"]
+  },
+  {
+    "name": "Mononucleosis",
+    "description": "Epstein-Barr virus infection causing fever, pharyngitis, lymphadenopathy, and fatigue",
+    "keywords": ["fever", "sore throat", "lymphadenopathy", "fatigue", "mononucleosis", "EBV", "splenomegaly"]
+  },
+  {
+    "name": "Influenza",
+    "description": "Viral respiratory infection causing fever, myalgias, cough, headache, and fatigue",
+    "keywords": ["fever", "myalgias", "cough", "headache", "influenza", "flu", "fatigue", "respiratory"]
+  },
+  {
+    "name": "COVID-19",
+    "description": "Coronavirus infection causing fever, cough, dyspnea, loss of taste/smell, and possible severe respiratory illness",
+    "keywords": ["fever", "cough", "dyspnea", "loss of taste", "loss of smell", "COVID", "coronavirus", "respiratory"]
+  },
+  {
+    "name": "Allergic Rhinitis",
+    "description": "Nasal inflammation from allergens causing sneezing, itching, congestion, and clear rhinorrhea",
+    "keywords": ["sneezing", "nasal congestion", "rhinorrhea", "allergic", "itching", "seasonal", "allergies"]
+  },
+  {
+    "name": "Angioedema",
+    "description": "Swelling of deeper skin layers, often face/lips/tongue, can compromise airway",
+    "keywords": ["swelling", "angioedema", "facial swelling", "lip swelling", "tongue swelling", "allergic", "airway"]
+  },
+  {
+    "name": "Anaphylaxis",
+    "description": "Severe allergic reaction causing hypotension, bronchospasm, angioedema, and possible death",
+    "keywords": ["allergic reaction", "hypotension", "bronchospasm", "angioedema", "anaphylaxis", "urticaria", "respiratory distress"]
+  },
+  {
+    "name": "Eczema (Atopic Dermatitis)",
+    "description": "Chronic inflammatory skin condition causing dry, itchy, erythematous patches",
+    "keywords": ["itching", "eczema", "dry skin", "erythema", "atopic dermatitis", "rash", "pruritus"]
+  },
+  {
+    "name": "Psoriasis",
+    "description": "Chronic skin condition causing scaly, erythematous plaques often on elbows, knees, scalp",
+    "keywords": ["scaly plaques", "erythema", "psoriasis", "silvery scales", "elbows", "knees", "scalp"]
+  },
+  {
+    "name": "Acne Vulgaris",
+    "description": "Common skin condition causing comedones, papules, pustules, and possible scarring",
+    "keywords": ["acne", "comedones", "papules", "pustules", "facial", "adolescent", "inflammatory"]
+  },
+  {
+    "name": "Rosacea",
+    "description": "Chronic facial skin condition causing erythema, telangiectasias, and possible papules/pustules",
+    "keywords": ["facial erythema", "telangiectasias", "rosacea", "flushing", "papules", "central face"]
+  },
+  {
+    "name": "Contact Dermatitis",
+    "description": "Skin inflammation from allergen or irritant contact causing localized erythema, vesicles, pruritus",
+    "keywords": ["rash", "erythema", "vesicles", "itching", "contact dermatitis", "allergic", "localized"]
+  },
+  {
+    "name": "Scabies",
+    "description": "Mite infestation causing intense itching, especially at night, with burrows in web spaces",
+    "keywords": ["itching", "nocturnal itching", "scabies", "burrows", "web spaces", "rash", "mites"]
+  },
+  {
+    "name": "Lyme Disease",
+    "description": "Tick-borne infection causing erythema migrans, fever, arthritis, and possible neurological/cardiac complications",
+    "keywords": ["erythema migrans", "tick bite", "Lyme", "fever", "arthritis", "bull's eye rash", "neurological"]
+  }
+]
