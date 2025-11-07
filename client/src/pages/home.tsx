@@ -13,12 +13,13 @@ export default function Home() {
 
   const analyzeMutation = useMutation({
     mutationFn: async (input: ClinicalInput) => {
-      const response = await apiRequest<AnalyzeResponse>(
+      const response = await apiRequest(
         "POST",
         "/api/analyze",
         input
       );
-      return response;
+      const data: AnalyzeResponse = await response.json();
+      return data;
     },
     onSuccess: (data) => {
       setResults(data);

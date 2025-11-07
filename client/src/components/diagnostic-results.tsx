@@ -6,11 +6,11 @@ import { FileText, TrendingUp } from "lucide-react";
 import type { AnalyzeResponse } from "@shared/schema";
 
 interface DiagnosticResultsProps {
-  results: AnalyzeResponse;
+  results: AnalyzeResponse | null;
 }
 
 export function DiagnosticResults({ results }: DiagnosticResultsProps) {
-  if (results.results.length === 0) {
+  if (!results || !results.results || results.results.length === 0) {
     return (
       <Card className="p-6">
         <div className="flex flex-col items-center justify-center space-y-3 py-12 text-center">
