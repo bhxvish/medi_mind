@@ -1,0 +1,156 @@
+Goal: Build a runnable repository named `medi_mind` that implements an AI-Enhanced Diagnostic Engine + Dynamic Evidence Linker, with a FastAPI backend and a React/Tailwind frontend. The final workspace must run locally inside Bolt (with a working terminal and web preview) and also be downloadable as a ZIP.
+
+Constraints:
+- Must NOT send any PHI to external APIs.
+- Use offline/local models where possible.
+- If heavy ML libraries (FAISS, transformers) fail to install in the environment, the code must gracefully degrade to a PubMed e-utilities fallback and/or TF-IDF fallback.
+- Prefer extractive summarization by default. Optional abstractive summarizer is allowed only if the environment supports local HF models (google/flan-t5-small) and there's enough RAM.
+
+Deliverables (must be created and committed in repo):
+- `medi_mind/` repo with these files and folders:
+  - `backend/`
+    - `app.py` (FastAPI, CORS for http://localhost:3000)
+    - `models.py` (DiagnosticEngine using embeddings → similarity)
+    - `embeddings.py` (EmbeddingManager class: encode, build/load FAISS index, search)
+    - `evidence_retriever.py` (EvidenceRetriever: FAISS search or PubMed fallback)
+    - `evidence_summarizer.py` (Extractive summarizer using sentence-transformers + optional abstractive lazy loader)
+    - `build_faiss.py` (script to seed index from a small sample corpus using EmbeddingManager)
+    - `diseases.json` (100 concise disease descriptions)
+    - `requirements.txt` (backend dependencies)
+    - `Dockerfile` (optional, but include basic one)
+    - `run-local.sh` (Linux script to setup venv, install, seed FAISS, and run backend)
+    - `run-local.ps1` (Windows PowerShell script doing same)
+    - `tests/test_models.py` (pytest tests verifying diagnostic similarity)
+  - `frontend/`
+    - `package.json`
+    - `src/App.jsx` (main UI)
+    - `src/components/DiagnosisPanel.jsx`
+    - `src/index.css` (Tailwind directives + minor styles)
+    - `Dockerfile` (optional)
+  - `docker-compose.yml` (to run backend + frontend)
+  - `README.md` (clear run instructions for Linux, Windows, and Docker; troubleshooting)
+- Commit every change, then produce a downloadable ZIP and also start the app in Bolt with a web preview.
+
+High-level implementation details (follow exactly):
+1. Backend design:
+   - FastAPI app with a POST `/analyze` endpoint:
+     - Accepts JSON: `{ "clinical_notes": str, "labs": dict, "imaging_summary": str }`
+     - Returns JSON: `{ "results": [ { "diagnosis": str, "confidence": float, "evidence": [ {title, url, original_snippet, summary, source} ] } ] }`
+   - DiagnosticEngine:
+     - Load `diseases.json` mapping disease name → short canonical description.
+     - Use `sentence-transformers` model: default `"all-mpnet-base-v2"` for embeddings.
+     - Encode input context (clinical_notes + imaging_summary + serialized labs) and compute cosine similarity between context embedding and precomputed disease description embeddings. Return top-5 with scores normalized to 0..1.
+   - EmbeddingManager:
+     - `encode_texts(texts)` returns normalized numpy embeddings.
+     - `build_faiss_index(corpus_texts, meta)` creates FAISS index (IndexFlatIP), saves `faiss_index.index` and `faiss_meta.json`.
+     - `load_index(index_path, meta_path)` loads if available.
+     - `search(query, top_k)` returns top matches with metadata.
+   - EvidenceRetriever:
+     - If FAISS index exists, use it to fetch article metadata (title, abstract, url) and pass each to summarizer.
+     - If FAISS unavailable, call PubMed e-utilities (esearch → efetch) to fetch top N ids and extract titles/abstracts. Use Entrez email from env or hard-coded test email.
+     - Wrap network calls with try/except and respect rate-limiting.
+   - EvidenceSummarizer:
+     - Primary: extractive summarizer:
+       - Split abstract into sentences; embed sentences and query (diagnosis + short context) using same sentence-transformers model; pick top 1-2 sentences as summary and compute a similarity-based confidence.
+     - Optional: abstractive summarizer using HF `google/flan-t5-small` loaded lazily only if `use_abstractive=True` and the model is available locally.
+   - build_faiss.py:
+     - Provide a small sample meta list (5–20 items: title, abstract, url) embedded and saved into `faiss_index.index` and `faiss_meta.json`. This avoids first-run long PubMed seeding.
+
+2. Frontend design:
+   - React app (Vite or CRA) with Tailwind.
+   - UI:
+     - Textarea for Clinical Notes.
+     - Text field for Imaging Summary.
+     - JSON textarea for Labs (validate JSON on client).
+     - Analyze button that POSTs to `http://localhost:8000/analyze`.
+     - Display ranked diagnostics with confidence percent.
+     - For each diagnosis show evidence list with title link (to PubMed), summary (one-liner), and a “View abstract” toggle that shows original_snippet.
+   - Axios for HTTP requests.
+
+3. Installation & run scripts:
+   - `run-local.sh` (Linux/macOS):
+     - Create venv in backend, activate, pip install -r backend/requirements.txt (use CPU-only torch wheel if necessary).
+     - cd backend; python build_faiss.py
+     - Start uvicorn backend: `uvicorn app:app --host 0.0.0.0 --port 8000 --reload &`
+     - cd ../frontend; npm install; npm run dev (run in foreground).
+   - `run-local.ps1` (Windows):
+     - Equivalent steps in PowerShell style (create venv, Activate.ps1, pip install, build FAISS, start uvicorn).
+   - `requirements.txt` should include:
+     - fastapi
+     - uvicorn[standard]
+     - sentence-transformers
+     - torch (CPU-friendly index recommended: use `pip install torch --index-url https://download.pytorch.org/whl/cpu` if needed)
+     - faiss-cpu
+     - transformers (optional)
+     - requests
+     - python-dotenv
+     - biopython (optional for Entrez)
+     - pytest (for tests)
+
+4. Unit tests:
+   - `tests/test_models.py` should:
+     - Create a DiagnosticEngine instance (load diseases.json with small set).
+     - Provide a crafted clinical note (e.g., pneumonia case) and assert that "Pneumonia" is in top-3 predictions.
+     - Runable via `pytest -q`.
+
+5. Robustness & fallbacks (must implement):
+   - If `faiss-cpu` install or load fails, `EmbeddingManager.load_index` returns False and EvidenceRetriever uses PubMed fallback.
+   - If `sentence-transformers` is unavailable, implement a TF-IDF fallback to compute similarity between clinical note and disease descriptions.
+   - If `transformers` model fails to download or is too heavy, automatically set `use_abstractive=False` and rely on extractive summarizer.
+
+6. Testing sample:
+   - Provide 6 sample test cases (pneumonia, MI, stroke, appendicitis, DKA, TB) in README and demonstrate one `curl` command for testing:
+     ```
+     curl -X POST "http://localhost:8000/analyze" -H "Content-Type: application/json" -d '{"clinical_notes":"62-year-old male with fever, productive cough and right lower lobe consolidation on CXR","labs":{"WBC":"15.2"},"imaging_summary":"Right lower lobe consolidation"}'
+     ```
+
+7. Commit & packaging:
+   - Commit all files to the workspace git repo with descriptive commits.
+   - Produce a downloadable ZIP link (or a “Download as ZIP” artifact) of the `medi_mind` folder.
+   - Start backend and frontend and expose web preview for the frontend. Show the preview URL or a running demo.
+
+8. Logging & output:
+   - When finished, print the following in the terminal:
+     - `ls -la` of project root
+     - `python3 -m pip show sentence-transformers torch faiss-cpu transformers` (if installed)
+     - `python backend/build_faiss.py` logs
+     - `uvicorn backend.app:app --reload` logs (or show that server started)
+     - `npm run dev` logs showing the frontend URL
+     - Show a sample POST request and returned JSON response.
+
+9. README.md must contain:
+   - Purpose and architecture diagram (textual).
+   - Exact commands for Linux and Windows to run.
+   - Troubleshooting section covering:
+     - faiss-cpu install issues on Windows and suggested WSL alternative.
+     - TF-IDF fallback explanation.
+     - How to disable abstractive summarizer.
+   - List of sample clinical inputs to test.
+
+10. Security & compliance note in README:
+    - Explicitly state: “Do not paste real PHI when demoing on public or shared environments.”
+    - If abstractive model is enabled, warn it may hallucinate and provide original abstracts for verification.
+
+Execution instructions:
+- Start by creating the repo skeleton, then implement backend files first, then the frontend.
+- After implementation, run `pip install -r backend/requirements.txt` and `npm install` in frontend.
+- Run `python backend/build_faiss.py` to create initial FAISS index.
+- Start backend (`uvicorn`) and frontend (`npm run dev`).
+- Run unit tests (`pytest`).
+- If any step fails due to package incompatibilities, patch code to use fallback (TF-IDF or PubMed) and continue.
+
+If you need to ask me any clarifying question during the build, use this policy:
+- If installation fails for FAISS or torch, automatically switch to PubMed/Tf-idf fallback and continue.
+- If transformers cannot be downloaded, continue with extractive only and mark that in README.
+
+After completion:
+- Post here the preview URL, confirm backend port, and attach the downloadable ZIP.
+- Also paste the output of the sample `curl` request.
+
+Important: When building, avoid using any third-party paid services or sending PHI to external APIs. Use local HF models only if environment can support them.
+
+---
+
+End of prompt. Paste entire block above into Bolt.new and run it. If Bolt asks clarifying questions, instruct it to proceed with **safe defaults**: use extractive summarizer, use FAISS if installable, else PubMed fallback, and run on Linux environment.
+
+If Bolt returns errors or stalls, copy the Bolt output here and I’ll help debug line-by-line.
